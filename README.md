@@ -7,7 +7,7 @@ Connect Claude, Cursor, Antigravity, ChatGPT, and MCP-compatible agents to **Dea
 | Endpoint | Profile | Description |
 | --- | --- | --- |
 | `https://mcp.dealportrait.com/mcp` | Full (24 tools) | Complete authoring, prospect Brand Kit extraction, Document Vault, zero-AI Blueprint batch rendering, surgical section/CSS/copy editing, visual screenshot QA, telemetry, Q&A, acceptances, and admin delete. |
-| `https://mcp.dealportrait.com/mcp/core` | Core (23 tools · 0 destructive) | Identical full creation, batch ABM, editing, visual QA, telemetry, and Q&A capabilities with destructive deletion excluded — tailored for Claude Connectors, ChatGPT Apps, and Grok Marketplace. |
+| `https://mcp.dealportrait.com/mcp/core` | Core (23 tools · no hard-delete) | Complete creation, batch ABM, surgical editing, visual QA, telemetry, and Q&A capabilities with permanent deletion (`delete_deck`) excluded and strict confirmation annotations for external publishing and buyer messaging — tailored for Claude Connectors, ChatGPT Apps, and Grok Marketplace. |
 
 ### Quick Setup (1-Click OAuth 2.1)
 
