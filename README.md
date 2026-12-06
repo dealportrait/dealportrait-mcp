@@ -42,5 +42,5 @@ Generate a personal key (`dpmcp_user_...`) or workspace-pinned key (`csmcp_live_
 
 - Website: https://dealportrait.com
 - Studio: https://app.dealportrait.com
-- Documentation: https://dealportrait.com/docs/mcp-setup
+- Documentation: https://dealportrait.com/docs/mcp-server
 - Official MCP Registry manifest: [`server.json`](./server.json)
