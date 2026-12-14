@@ -9,6 +9,16 @@ Connect **Cursor**, **Claude**, **ChatGPT**, **Antigravity**, and any Open Plugi
 
 > **Start free (no card required):** [Create a free DealPortrait account](https://app.dealportrait.com/register) (includes 2 live published Buyer Rooms, Visual Studio, and OAuth 2.1 MCP access).
 
+## Live Interactive Sample Rooms (No Signup Required)
+
+See live output built with DealPortrait — test the scrolling web view, press **F5** for fullscreen slides, adjust the interactive ROI calculator, and inspect scope sign-off:
+
+| Sample Buyer Room | Deal Motion & Industry | Live Link |
+| :--- | :--- | :--- |
+| **Formwerk Studio / TaktFleet** | Dedicated Berlin & Zurich software engineering squad retainer (`Dispatch Core`) | https://dealportrait.com/agency-retainer |
+| **Northern Clinics AB** | Multi-site Nordic healthcare SaaS proposal (`Clinical Memory` across 6 clinics) | https://dealportrait.com/northern-clinics |
+| **Claire Vance Advisory / Brevik Treasury** | Fractional executive & 90-day product/pricing reset proposal | https://dealportrait.com/fractional-advisory |
+
 ## What's Included in This Open Plugin
 
 | Component | Path | Purpose |
