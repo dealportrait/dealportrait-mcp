@@ -1,0 +1,28 @@
+{
+  "name": "dealportrait",
+  "displayName": "DealPortrait",
+  "version": "1.5.2",
+  "description": "Research B2B prospects, extract Brand Kits, create or 70/30-clone co-branded interactive sales proposals and digital sales rooms, run desktop/mobile visual QA, and review buyer engagement signals via DealPortrait MCP.",
+  "author": {
+    "name": "DealPortrait",
+    "url": "https://dealportrait.com",
+    "email": "hello@dealportrait.com"
+  },
+  "homepage": "https://dealportrait.com",
+  "repository": "https://github.com/dealportrait/dealportrait-mcp",
+  "license": "MIT",
+  "logo": "assets/dealportrait-icon.png",
+  "keywords": [
+    "sales",
+    "proposals",
+    "digital-sales-room",
+    "abm",
+    "mcp",
+    "b2b"
+  ],
+  "mcpServers": "./.mcp.json",
+  "skills": "./skills/",
+  "rules": "./rules/",
+  "commands": "./commands/",
+  "agents": "./agents/"
+}

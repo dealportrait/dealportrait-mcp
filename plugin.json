@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "dealportrait",
+  "version": "1.5.2",
+  "description": "Create co-branded B2B sales proposals, interactive ROI calculators, click-to-accept digital sales rooms, and zero-AI ABM batches via DealPortrait MCP.",
+  "homepage": "https://dealportrait.com",
+  "repository": "https://github.com/dealportrait/dealportrait-mcp",
+  "license": "MIT",
+  "author": {
+    "name": "DealPortrait (AreYouMan s.r.o.)",
+    "url": "https://dealportrait.com",
+    "email": "hello@dealportrait.com"
+  },
+  "keywords": [
+    "sales",
+    "b2b-proposals",
+    "digital-sales-room",
+    "abm",
+    "roi-calculator",
+    "mcp"
+  ]
+}

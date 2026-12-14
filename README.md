@@ -1,22 +1,38 @@
-# DealPortrait MCP Server
+# DealPortrait MCP & Open Plugin
 
-Connect Claude, Cursor, Antigravity, ChatGPT, and MCP-compatible agents to **DealPortrait** — create co-branded B2B sales proposals, interactive ROI pitches, click-to-accept digital sales rooms, and zero-AI ABM batches directly from chat.
+Connect **Cursor**, **Claude**, **ChatGPT**, **Antigravity**, and any Open Plugins or Model Context Protocol (MCP) client to **DealPortrait** — research B2B prospects, extract Brand Kits, create or 70/30-clone co-branded interactive sales proposals and Digital Sales Rooms, run desktop/mobile visual QA, and review buyer engagement signals directly from your AI workspace.
+
+> **Start free (no card required):** [Create a free DealPortrait account](https://app.dealportrait.com/register) (includes 2 live published Buyer Rooms, Visual Studio, and OAuth 2.1 MCP access).
+
+## What's Included in This Open Plugin
+
+| Component | Path | Purpose |
+| :--- | :--- | :--- |
+| **MCP Config** | [`.mcp.json`](./.mcp.json) | Connects Cursor, Claude Code, and compatible clients to `https://mcp.dealportrait.com/mcp` via Streamable HTTP + OAuth 2.1 PKCE. |
+| **Plugin Manifests** | [`plugin.json`](./plugin.json) · [`.cursor-plugin/plugin.json`](./.cursor-plugin/plugin.json) | Portable Open Plugins (`agent-plugins.org`) & Cursor Directory manifests. |
+| **Proposal Architect Skill** | [`skills/dealportrait/SKILL.md`](./skills/dealportrait/SKILL.md) | Full methodology for Seller Playbook grounding, 70/30 Master Offer cloning, dual scroll + F5 slide design, ROI/scope widgets, and screenshot QA. |
+| **Authoring Rule** | [`rules/dealportrait.mdc`](./rules/dealportrait.mdc) | Guardrails preventing ungrounded pricing, source-prospect leaks, and premature publishing. |
+| **Slash Commands** | [`commands/`](./commands) | `/create-proposal`, `/clone-master-offer`, and `/check-deal-signals`. |
+| **Specialized Agent** | [`agents/proposal-architect.md`](./agents/proposal-architect.md) | End-to-end B2B proposal architect persona. |
+| **MCP Registry Entry** | [`server.json`](./server.json) | Official MCP Registry metadata (`com.dealportrait/mcp`). |
 
 ## Hosted Endpoints (OAuth 2.1 + PKCE)
 
 | Endpoint | Profile | Description |
-| --- | --- | --- |
-| `https://mcp.dealportrait.com/mcp` | Full (24 tools) | Complete authoring, prospect Brand Kit extraction, Document Vault, zero-AI Blueprint batch rendering, surgical section/CSS/copy editing, visual screenshot QA, telemetry, Q&A, acceptances, and admin delete. |
-| `https://mcp.dealportrait.com/mcp/core` | Core (23 tools · no hard-delete) | Complete creation, batch ABM, surgical editing, visual QA, telemetry, and Q&A capabilities with permanent deletion (`delete_deck`) excluded and strict confirmation annotations for external publishing and buyer messaging — tailored for Claude Connectors, ChatGPT Apps, and Grok Marketplace. |
+| :--- | :--- | :--- |
+| `https://mcp.dealportrait.com/mcp` | Full (24 tools) | Complete authoring, prospect Brand Kit extraction, Document Vault, zero-AI Blueprint batch rendering, surgical section/CSS/copy editing, visual screenshot QA, telemetry, Q&A, acceptances, and admin delete (`delete_deck`). |
+| `https://mcp.dealportrait.com/mcp/core` | Core (23 tools) | Streamlined B2B proposal workflow omitting permanent deletion (`delete_deck`) and enforcing non-transactional authoring boundaries — tailored for ChatGPT and curated assistant directories. |
 
-### Quick Setup (1-Click OAuth 2.1)
+## Quick Setup
 
-Paste the hosted endpoint URL into your MCP client:
+### Cursor, Claude & Antigravity (OAuth 2.1)
+
+Install this plugin from Cursor Directory or paste the hosted Streamable HTTP server into your MCP configuration:
 
 ```json
 {
   "mcpServers": {
-    "DealPortrait": {
+    "dealportrait": {
       "type": "http",
       "url": "https://mcp.dealportrait.com/mcp"
     }
@@ -24,23 +40,30 @@ Paste the hosted endpoint URL into your MCP client:
 }
 ```
 
-On first connection, your client automatically opens `https://app.dealportrait.com/oauth/authorize` via RFC 9728 / RFC 8414 discovery + PKCE (`S256`) with rotating refresh tokens (`offline_access`).
+On first use, your client opens `https://app.dealportrait.com/oauth/authorize` via RFC 9728 / RFC 8414 discovery + PKCE (`S256`) so you can authorize all workspaces or pin a single workspace without copying API keys.
 
-### Personal Multi-Workspace Keys (Headless / CI / Clay)
+### ChatGPT
 
-Generate a personal key (`dpmcp_user_...`) or workspace-pinned key (`csmcp_live_...`) in **DealPortrait Studio → Settings → Members & MCP Access**, then pass `Authorization: Bearer dpmcp_user_...`. Personal keys support switching workspaces mid-session via `switch_workspace` and calling the REST Blueprint API (`/v1/blueprints/{id}/schema` and `/v1/blueprints/{id}/render`).
+Connect **DealPortrait** under **ChatGPT → Settings → Apps** (`https://mcp.dealportrait.com/mcp/core`) using OAuth 2.1.
 
-## Key Capabilities
+### Headless Agents, CI & Clay (Bearer Keys)
 
-- **Prospect Research & Brand Kit Extraction** — Scrape a prospect's public website (`upsert_prospect`) to extract logos, WCAG-safe brand palette, typography, and buying committee stakeholders.
-- **Interactive Digital Sales Rooms & Click-to-Accept** — Author (`create_deck`) or clone (`clone_deck`) Master Offer proposals with live `<RoiCalculator />`, `<ScopeBuilder mode="accept" />` (with timestamped Acceptance Certificate PDF + optional Stripe deposit link), charts, committee tabs, and F5 slide mode.
-- **Zero-AI Batch ABM Engine** — Render 1–25 co-branded proposals from a Blueprint deck (`batch_render_blueprint`) with `?u=` tracked links, WCAG accents, and Contact-Sheet cover previews.
-- **Visual QA Before Sharing** — Run static Lexicon linting (`lint_deck`) and inspect real desktop/mobile screenshots (`preview_deck_screenshot`).
-- **Buyer Signals, Q&A & Acceptances** — Inspect section dwell times, link forwards, formal proposal acceptances (`get_deck_signals`), and answer buyer questions (`reply_to_client_question`).
+Issue a workspace-scoped key (`csmcp_live_...`) or personal multi-workspace key (`dpmcp_user_...`) in **DealPortrait Studio → Settings → MCP Access & OAuth 2.1**, then pass `Authorization: Bearer <your_key>`. Personal keys support switching workspaces mid-session via `switch_workspace` and calling the REST Blueprint API (`/v1/blueprints/{id}/schema` and `/v1/blueprints/{id}/render`).
+
+## Key Capabilities & Privacy
+
+- **Prospect Research & Brand Kit Extraction** — Scrape a prospect's public site (`upsert_prospect`) to extract logos, WCAG-checked brand palette tokens, typography hints, and buying-committee stakeholders.
+- **Interactive Digital Sales Rooms & Click-to-Accept** — Author (`create_deck`) or 70/30-clone (`clone_deck`) Master Offer proposals with live `<RoiCalculator />`, `<ScopeBuilder mode="accept" />` (timestamped Acceptance Certificate PDF with SHA-256 digest), charts, buying-committee tabs, and fullscreen F5 slide mode.
+- **Zero-AI Batch ABM Engine** — Render 1–25 co-branded proposals deterministically from a Blueprint (`batch_render_blueprint`) with `?u=` tracked links, WCAG accents, and `1200×630` Contact-Sheet covers.
+- **Visual QA Before Sharing** — Run static linting (`lint_deck`) and inspect real desktop/mobile screenshots (`preview_deck_screenshot`).
+- **Buyer Signals, Q&A & Privacy by Design** — Inspect section dwell times, `?u=` link forwards, Q&A threads, and formal proposal acceptances (`get_deck_signals`). Raw visitor and signer IP addresses are omitted from all MCP responses.
 
 ## Links
 
-- Website: https://dealportrait.com
-- Studio: https://app.dealportrait.com
-- Documentation: https://dealportrait.com/docs/mcp-server
-- Official MCP Registry manifest: [`server.json`](./server.json)
+- **Website:** https://dealportrait.com
+- **Create Free Account:** https://app.dealportrait.com/register
+- **Documentation & Support:** https://dealportrait.com/docs/mcp-server/
+- **Privacy Policy:** https://dealportrait.com/privacy
+- **Terms of Service:** https://dealportrait.com/terms
+- **Support Email:** hello@dealportrait.com
+- **Official MCP Registry manifest:** [`server.json`](./server.json)
