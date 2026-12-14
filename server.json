@@ -2,17 +2,67 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.dealportrait/mcp",
   "title": "DealPortrait",
-  "description": "Create co-branded B2B sales proposals, interactive ROI pitches, and digital sales rooms.",
-  "version": "1.5.0",
+  "description": "Co-branded B2B sales proposals, digital sales rooms, ROI calculators, and buyer tracking via MCP.",
+  "version": "1.5.2",
   "websiteUrl": "https://dealportrait.com",
+  "icons": [
+    {
+      "src": "https://mcp.dealportrait.com/icon.png",
+      "mimeType": "image/png",
+      "sizes": ["1000x1000"],
+      "theme": "light"
+    },
+    {
+      "src": "https://mcp.dealportrait.com/icon-dark.png",
+      "mimeType": "image/png",
+      "sizes": ["1000x1000"],
+      "theme": "dark"
+    },
+    {
+      "src": "https://mcp.dealportrait.com/favicon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"]
+    }
+  ],
   "repository": {
     "url": "https://github.com/dealportrait/dealportrait-mcp",
-    "source": "github"
+    "source": "github",
+    "id": "1485893501"
   },
   "remotes": [
     {
       "type": "streamable-http",
       "url": "https://mcp.dealportrait.com/mcp"
     }
-  ]
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "publisher": "AreYouMan s.r.o.",
+      "vendorRelationship": "first_party",
+      "documentationUrl": "https://dealportrait.com/docs/mcp-server/",
+      "privacyPolicyUrl": "https://dealportrait.com/privacy",
+      "termsOfServiceUrl": "https://dealportrait.com/terms",
+      "supportEmail": "hello@dealportrait.com",
+      "serverCardUrl": "https://mcp.dealportrait.com/.well-known/mcp/server-card.json",
+      "categories": [
+        "CRM",
+        "Marketing",
+        "Workplace & Productivity",
+        "Sales Enablement"
+      ],
+      "keywords": [
+        "b2b-sales-proposals",
+        "digital-sales-room",
+        "roi-calculator",
+        "abm",
+        "brand-kit",
+        "buyer-signals",
+        "oauth2"
+      ],
+      "profiles": {
+        "full": "https://mcp.dealportrait.com/mcp",
+        "core": "https://mcp.dealportrait.com/mcp/core"
+      }
+    }
+  }
 }

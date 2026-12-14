@@ -1,5 +1,10 @@
 # DealPortrait MCP & Open Plugin
 
+[![Official MCP Registry](https://img.shields.io/badge/MCP%20Registry-com.dealportrait%2Fmcp%20v1.5.2-E8381B?style=flat-square)](https://registry.modelcontextprotocol.io/v0.1/servers?search=com.dealportrait/mcp)
+[![Glama MCP Connector](https://img.shields.io/badge/Glama%20TDQS-Grade%20A-111110?style=flat-square)](https://glama.ai/mcp/connectors/com.dealportrait/mcp)
+[![Transport](https://img.shields.io/badge/Transport-Streamable%20HTTP%20%2B%20OAuth%202.1-2563EB?style=flat-square)](https://dealportrait.com/docs/mcp-server/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-16A34A?style=flat-square)](./LICENSE)
+
 Connect **Cursor**, **Claude**, **ChatGPT**, **Antigravity**, and any Open Plugins or Model Context Protocol (MCP) client to **DealPortrait** — research B2B prospects, extract Brand Kits, create or 70/30-clone co-branded interactive sales proposals and Digital Sales Rooms, run desktop/mobile visual QA, and review buyer engagement signals directly from your AI workspace.
 
 > **Start free (no card required):** [Create a free DealPortrait account](https://app.dealportrait.com/register) (includes 2 live published Buyer Rooms, Visual Studio, and OAuth 2.1 MCP access).
@@ -58,11 +63,16 @@ Issue a workspace-scoped key (`csmcp_live_...`) or personal multi-workspace key 
 - **Visual QA Before Sharing** — Run static linting (`lint_deck`) and inspect real desktop/mobile screenshots (`preview_deck_screenshot`).
 - **Buyer Signals, Q&A & Privacy by Design** — Inspect section dwell times, `?u=` link forwards, Q&A threads, and formal proposal acceptances (`get_deck_signals`). Raw visitor and signer IP addresses are omitted from all MCP responses.
 
-## Links
+## Links & Machine-Readable Discovery
 
 - **Website:** https://dealportrait.com
 - **Create Free Account:** https://app.dealportrait.com/register
 - **Documentation & Support:** https://dealportrait.com/docs/mcp-server/
+- **Official MCP Registry (`com.dealportrait/mcp` · v1.5.2):** https://registry.modelcontextprotocol.io/v0.1/servers?search=com.dealportrait/mcp
+- **Glama MCP Connector (TDQS Grade A):** https://glama.ai/mcp/connectors/com.dealportrait/mcp
+- **MCP Server Card (SEP-1649):** https://mcp.dealportrait.com/.well-known/mcp/server-card.json
+- **MCP Discovery Manifest:** https://mcp.dealportrait.com/.well-known/mcp.json
+- **LLM Knowledge Index:** https://dealportrait.com/llms.txt · https://dealportrait.com/llms-full.txt
 - **Privacy Policy:** https://dealportrait.com/privacy
 - **Terms of Service:** https://dealportrait.com/terms
 - **Support Email:** hello@dealportrait.com
