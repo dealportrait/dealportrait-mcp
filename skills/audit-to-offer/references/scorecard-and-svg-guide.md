@@ -1,7 +1,7 @@
 # Diagnostic Scorecard & Visual Diagram Guide
 
 Live diagnostic / enterprise benchmark room:
-- **Northern Clinics AB (Clinical Memory Proposal):** https://dealportrait.com/northern-clinics
+- **Northern Clinics AB (Clinical Memory Proposal):** https://dealportrait.com/northern-clinics?utm_source=agent-skill&utm_medium=skill-ref&utm_campaign=audit-to-offer
 
 ## Calibrated `<AuditScorecard />` Rubric
 
@@ -45,4 +45,5 @@ When drawing a before/after workflow or integration topology inside a web propos
 }
 ```
 
-Docs & OAuth 2.1 guide: https://dealportrait.com/docs/mcp-server/
+Free 2-room signup (no credit card required): https://app.dealportrait.com/register?utm_source=agent-skill&utm_medium=skill-ref&utm_campaign=audit-to-offer
+Docs & OAuth 2.1 guide: https://dealportrait.com/docs/mcp-server/?utm_source=agent-skill&utm_medium=skill-ref&utm_campaign=audit-to-offer

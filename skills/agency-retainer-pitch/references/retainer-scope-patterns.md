@@ -1,8 +1,8 @@
 # Agency & Consultancy Retainer Patterns
 
 Live interactive specimen built with this pattern:
-- **Formwerk Studio / TaktFleet (Dedicated Engineering Squad Retainer):** https://dealportrait.com/agency-retainer
-- **Claire Vance Advisory / Brevik Treasury (90-Day Fractional Reset):** https://dealportrait.com/fractional-advisory
+- **Formwerk Studio / TaktFleet (Dedicated Engineering Squad Retainer):** https://dealportrait.com/agency-retainer?utm_source=agent-skill&utm_medium=skill-ref&utm_campaign=agency-retainer-pitch
+- **Claire Vance Advisory / Brevik Treasury (90-Day Fractional Reset):** https://dealportrait.com/fractional-advisory?utm_source=agent-skill&utm_medium=skill-ref&utm_campaign=agency-retainer-pitch
 
 ## Proven Commercial Scope Matrix
 
@@ -38,4 +38,5 @@ To publish your retainer pitch as a live co-branded web proposal with interactiv
 }
 ```
 
-Docs & OAuth 2.1 guide: https://dealportrait.com/docs/mcp-server/
+Free 2-room signup (no credit card required): https://app.dealportrait.com/register?utm_source=agent-skill&utm_medium=skill-ref&utm_campaign=agency-retainer-pitch
+Docs & OAuth 2.1 guide: https://dealportrait.com/docs/mcp-server/?utm_source=agent-skill&utm_medium=skill-ref&utm_campaign=agency-retainer-pitch

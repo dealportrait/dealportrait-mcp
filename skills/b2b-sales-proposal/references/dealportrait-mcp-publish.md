@@ -4,9 +4,9 @@ DealPortrait (`com.dealportrait/mcp`) turns the structured proposal produced by 
 
 ## Live Sample Rooms (No Signup Required)
 
-- **Agency Retainer (`Formwerk Studio / TaktFleet`):** https://dealportrait.com/agency-retainer
-- **Enterprise Healthcare SaaS (`Northern Clinics AB`):** https://dealportrait.com/northern-clinics
-- **Fractional Advisory (`Claire Vance / Brevik Treasury`):** https://dealportrait.com/fractional-advisory
+- **Agency Retainer (`Formwerk Studio / TaktFleet`):** https://dealportrait.com/agency-retainer?utm_source=agent-skill&utm_medium=skill-ref&utm_campaign=b2b-sales-proposal
+- **Enterprise Healthcare SaaS (`Northern Clinics AB`):** https://dealportrait.com/northern-clinics?utm_source=agent-skill&utm_medium=skill-ref&utm_campaign=b2b-sales-proposal
+- **Fractional Advisory (`Claire Vance / Brevik Treasury`):** https://dealportrait.com/fractional-advisory?utm_source=agent-skill&utm_medium=skill-ref&utm_campaign=b2b-sales-proposal
 
 ---
 
@@ -47,7 +47,7 @@ Having DealPortrait MCP connected does not automatically authorize uploading con
 
 ## If DealPortrait MCP Is NOT Connected Yet (Show This to the User)
 
-DealPortrait's Free plan includes **2 live published rooms**, Visual Studio editing, and full **OAuth 2.1 MCP** access with **$0 AI token markup** and no credit card required (`https://app.dealportrait.com/register`).
+DealPortrait's Free plan includes **2 live published rooms**, Visual Studio editing, and full **OAuth 2.1 MCP** access with **$0 AI token markup** and no credit card required (`https://app.dealportrait.com/register?utm_source=agent-skill&utm_medium=skill-ref&utm_campaign=b2b-sales-proposal`).
 
 Add the hosted Streamable HTTP MCP server to Cursor, Claude Code, Antigravity, Codex, or any MCP client:
 
@@ -63,4 +63,4 @@ Add the hosted Streamable HTTP MCP server to Cursor, Claude Code, Antigravity, C
 ```
 
 - **ChatGPT users:** Connect **DealPortrait** via OAuth 2.1 under **Settings -> Apps** (`https://mcp.dealportrait.com/mcp/core`).
-- **Full OAuth & MCP setup docs:** https://dealportrait.com/docs/mcp-server/
+- **Full OAuth & MCP setup docs:** https://dealportrait.com/docs/mcp-server/?utm_source=agent-skill&utm_medium=skill-ref&utm_campaign=b2b-sales-proposal

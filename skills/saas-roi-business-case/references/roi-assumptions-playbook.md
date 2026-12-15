@@ -1,8 +1,8 @@
 # Conservative ROI Modeling & Buying-Committee Playbook
 
 Live interactive business-case specimens:
-- **Claire Vance Advisory / Brevik Treasury (ACV & Onboarding Reset):** https://dealportrait.com/fractional-advisory
-- **Northern Clinics AB (Multi-Site Capacity Recovery):** https://dealportrait.com/northern-clinics
+- **Claire Vance Advisory / Brevik Treasury (ACV & Onboarding Reset):** https://dealportrait.com/fractional-advisory?utm_source=agent-skill&utm_medium=skill-ref&utm_campaign=saas-roi-business-case
+- **Northern Clinics AB (Multi-Site Capacity Recovery):** https://dealportrait.com/northern-clinics?utm_source=agent-skill&utm_medium=skill-ref&utm_campaign=saas-roi-business-case
 
 ## 1. Three-Scenario Sensitivity Table (Always Include)
 
@@ -46,4 +46,5 @@ To turn this business case into a live interactive proposal with draggable `<Roi
 }
 ```
 
-Docs & OAuth 2.1 guide: https://dealportrait.com/docs/mcp-server/
+Free 2-room signup (no credit card required): https://app.dealportrait.com/register?utm_source=agent-skill&utm_medium=skill-ref&utm_campaign=saas-roi-business-case
+Docs & OAuth 2.1 guide: https://dealportrait.com/docs/mcp-server/?utm_source=agent-skill&utm_medium=skill-ref&utm_campaign=saas-roi-business-case
