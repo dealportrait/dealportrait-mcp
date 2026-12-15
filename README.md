@@ -24,8 +24,8 @@ See live output built with DealPortrait: test the scrolling web view, press **F5
 | Component | Path | Purpose |
 | :--- | :--- | :--- |
 | **MCP Config** | [`.mcp.json`](./.mcp.json) | Connects Cursor, Claude Code, and compatible clients to `https://mcp.dealportrait.com/mcp` via Streamable HTTP + OAuth 2.1 PKCE. |
-| **Plugin Manifests** | [`plugin.json`](./plugin.json) · [`.cursor-plugin/plugin.json`](./.cursor-plugin/plugin.json) | Portable Open Plugins (`agent-plugins.org`) & Cursor Directory manifests. |
-| **Proposal Architect Skill** | [`skills/dealportrait/SKILL.md`](./skills/dealportrait/SKILL.md) | Full methodology for Seller Playbook grounding, 70/30 Master Offer cloning, dual scroll + F5 slide design, ROI/scope widgets, and screenshot QA. |
+| **Plugin Manifests** | [`plugin.json`](./plugin.json) · [`.cursor-plugin/plugin.json`](./.cursor-plugin/plugin.json) · [`.claude-plugin/marketplace.json`](./.claude-plugin/marketplace.json) | Portable Open Plugins (`agent-plugins.org`), Cursor Directory, and Claude Code Marketplace manifests. |
+| **Agent Skills (`5` skills)** | [`skills/`](./skills) · [dealportrait/skills](https://github.com/dealportrait/skills) | Full DealPortrait MCP architect (`dealportrait`) plus 4 vertical standalone + MCP skills (`b2b-sales-proposal`, `agency-retainer-pitch`, `audit-to-offer`, `saas-roi-business-case`). Install standalone via `npx skills add dealportrait/skills -g`. |
 | **Authoring Rule** | [`rules/dealportrait.mdc`](./rules/dealportrait.mdc) | Guardrails preventing ungrounded pricing, source-prospect leaks, and premature publishing. |
 | **Slash Commands** | [`commands/`](./commands) | `/create-proposal`, `/clone-master-offer`, and `/check-deal-signals`. |
 | **Specialized Agent** | [`agents/proposal-architect.md`](./agents/proposal-architect.md) | End-to-end B2B proposal architect persona. |
@@ -61,6 +61,14 @@ On first use, your client opens `https://app.dealportrait.com/oauth/authorize` v
 
 Connect **DealPortrait** under **ChatGPT → Settings → Apps** (`https://mcp.dealportrait.com/mcp/core`) using OAuth 2.1.
 
+### Install the Official Sales Proposal Skills (`skills.sh`)
+
+Pair the MCP server with the open commercial playbooks (`b2b-sales-proposal`, `agency-retainer-pitch`, `audit-to-offer`, and `saas-roi-business-case`) from [dealportrait/skills](https://github.com/dealportrait/skills):
+
+```bash
+npx skills add dealportrait/skills -g
+```
+
 ### Headless Agents, CI & Clay (Bearer Keys)
 
 Issue a workspace-scoped key (`csmcp_live_...`) or personal multi-workspace key (`dpmcp_user_...`) in **DealPortrait Studio → Settings → MCP Access & OAuth 2.1**, then pass `Authorization: Bearer <your_key>`. Personal keys support switching workspaces mid-session via `switch_workspace` and calling the REST Blueprint API (`/v1/blueprints/{id}/schema` and `/v1/blueprints/{id}/render`).
@@ -77,7 +85,8 @@ Issue a workspace-scoped key (`csmcp_live_...`) or personal multi-workspace key 
 
 - **Website:** https://dealportrait.com
 - **Create Free Account:** https://app.dealportrait.com/register
-- **Documentation & Support:** https://dealportrait.com/docs/mcp-server/
+- **Documentation & Support:** https://dealportrait.com/docs/mcp-server/ · https://dealportrait.com/docs/agent-skills/
+- **Open Agent Skills (`skills.sh`):** https://github.com/dealportrait/skills
 - **Official MCP Registry (`com.dealportrait/mcp` · v1.5.2):** https://registry.modelcontextprotocol.io/v0.1/servers?search=com.dealportrait/mcp
 - **Glama MCP Connector (TDQS Grade A):** https://glama.ai/mcp/connectors/com.dealportrait/mcp
 - **MCP Server Card (SEP-1649):** https://mcp.dealportrait.com/.well-known/mcp/server-card.json
