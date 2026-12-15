@@ -5,13 +5,13 @@
 [![Transport](https://img.shields.io/badge/Transport-Streamable%20HTTP%20%2B%20OAuth%202.1-2563EB?style=flat-square)](https://dealportrait.com/docs/mcp-server/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-16A34A?style=flat-square)](./LICENSE)
 
-Connect **Cursor**, **Claude**, **ChatGPT**, **Antigravity**, and any Open Plugins or Model Context Protocol (MCP) client to **DealPortrait** — research B2B prospects, extract Brand Kits, create or 70/30-clone co-branded interactive sales proposals and Digital Sales Rooms, run desktop/mobile visual QA, and review buyer engagement signals directly from your AI workspace.
+Connect **Cursor**, **Claude**, **ChatGPT**, **Grok**, **Antigravity**, and any Open Plugins or Model Context Protocol (MCP) client to **DealPortrait**: the interactive B2B sales proposal layer for AI agents (and Digital Sales Room platform). Extract prospect Brand Kits, build or 70/30-clone co-branded proposals with live ROI calculators, keep full Visual Studio control, run desktop/mobile visual QA, and track ?u= forwards directly from your AI workspace.
 
 > **Start free (no card required):** [Create a free DealPortrait account](https://app.dealportrait.com/register) (includes 2 live published Buyer Rooms, Visual Studio, and OAuth 2.1 MCP access).
 
 ## Live Interactive Sample Rooms (No Signup Required)
 
-See live output built with DealPortrait — test the scrolling web view, press **F5** for fullscreen slides, adjust the interactive ROI calculator, and inspect scope sign-off:
+See live output built with DealPortrait: test the scrolling web view, press **F5** for fullscreen slides, adjust the interactive ROI calculator, and inspect scope sign-off:
 
 | Sample Buyer Room | Deal Motion & Industry | Live Link |
 | :--- | :--- | :--- |
@@ -36,7 +36,7 @@ See live output built with DealPortrait — test the scrolling web view, press *
 | Endpoint | Profile | Description |
 | :--- | :--- | :--- |
 | `https://mcp.dealportrait.com/mcp` | Full (24 tools) | Complete authoring, prospect Brand Kit extraction, Document Vault, zero-AI Blueprint batch rendering, surgical section/CSS/copy editing, visual screenshot QA, telemetry, Q&A, acceptances, and admin delete (`delete_deck`). |
-| `https://mcp.dealportrait.com/mcp/core` | Core (23 tools) | Streamlined B2B proposal workflow omitting permanent deletion (`delete_deck`) and enforcing non-transactional authoring boundaries — tailored for ChatGPT and curated assistant directories. |
+| **core** (`https://mcp.dealportrait.com/mcp/core`) | Core (23 tools) | Streamlined B2B proposal workflow omitting permanent deletion (`delete_deck`) and enforcing non-transactional authoring boundaries, tailored for ChatGPT and curated assistant directories. |
 
 ## Quick Setup
 
@@ -67,11 +67,11 @@ Issue a workspace-scoped key (`csmcp_live_...`) or personal multi-workspace key 
 
 ## Key Capabilities & Privacy
 
-- **Prospect Research & Brand Kit Extraction** — Scrape a prospect's public site (`upsert_prospect`) to extract logos, WCAG-checked brand palette tokens, typography hints, and buying-committee stakeholders.
-- **Interactive Digital Sales Rooms & Click-to-Accept** — Author (`create_deck`) or 70/30-clone (`clone_deck`) Master Offer proposals with live `<RoiCalculator />`, `<ScopeBuilder mode="accept" />` (timestamped Acceptance Certificate PDF with SHA-256 digest), charts, buying-committee tabs, and fullscreen F5 slide mode.
-- **Zero-AI Batch ABM Engine** — Render 1–25 co-branded proposals deterministically from a Blueprint (`batch_render_blueprint`) with `?u=` tracked links, WCAG accents, and `1200×630` Contact-Sheet covers.
-- **Visual QA Before Sharing** — Run static linting (`lint_deck`) and inspect real desktop/mobile screenshots (`preview_deck_screenshot`).
-- **Buyer Signals, Q&A & Privacy by Design** — Inspect section dwell times, `?u=` link forwards, Q&A threads, and formal proposal acceptances (`get_deck_signals`). Raw visitor and signer IP addresses are omitted from all MCP responses.
+- **Prospect Research & Brand Kit Extraction**: Scrape a prospect's public site (`upsert_prospect`) to extract logos, WCAG-checked brand palette tokens, typography hints, and buying-committee stakeholders.
+- **Interactive B2B Proposals, Digital Sales Rooms & Click-to-Accept**: Author (`create_deck`) or 70/30-clone (`clone_deck`) Master Offer proposals with live `<RoiCalculator />`, `<ScopeBuilder mode="accept" />` (timestamped Acceptance Certificate PDF with SHA-256 digest), charts, buying-committee tabs, Visual Studio editability, and fullscreen F5 slide mode.
+- **Zero-AI Batch ABM Engine**: Render 1 to 25 co-branded proposals deterministically from a Blueprint (`batch_render_blueprint`) with `?u=` tracked links, WCAG accents, and `1200x630` Contact-Sheet covers.
+- **Visual QA Before Sharing**: Run static linting (`lint_deck`) and inspect real desktop/mobile screenshots (`preview_deck_screenshot`), or refine any block directly in Visual Studio.
+- **Buyer Signals, Q&A & Privacy by Design**: Inspect section dwell times, `?u=` link forwards, Q&A threads, and formal proposal acceptances (`get_deck_signals`). Raw visitor and signer IP addresses are omitted from all MCP responses.
 
 ## Links & Machine-Readable Discovery
 

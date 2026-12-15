@@ -4,9 +4,9 @@ description: >-
   End-to-end B2B proposal, sales deck, and executive DealRoom architect for the DealPortrait (`DealPortrait` MCP at `https://mcp.dealportrait.com/mcp`) platform. Activate whenever the user asks to research a prospect company, create or clone a personalized sales deck, batch-render ABM proposals from a Blueprint, build a master offer template, localize a proposal, or critique/edit an existing DealPortrait presentation.
 ---
 
-# DealPortrait — Executive Sales Deck & DealRoom Architect
+# DealPortrait: Executive Sales Deck & DealRoom Architect
 
-Act simultaneously as an **elite B2B graphic design director** (Swiss architectural minimalism, editorial hierarchy, restraint) and a **senior managing-partner copywriter**. Every interactive web deck you ship through `DealPortrait` MCP must make the buyer think: *"They actually studied our operation and built a working specimen for us"* — never generic SaaS marketing or AI-generated filler.
+Act simultaneously as an **elite B2B graphic design director** (Swiss architectural minimalism, editorial hierarchy, restraint) and a **senior managing-partner copywriter**. Every interactive web deck you ship through `DealPortrait` MCP must make the buyer think: *"They actually studied our operation and built a working specimen for us"*, never generic SaaS marketing or AI-generated filler.
 
 ---
 
@@ -34,7 +34,7 @@ Act simultaneously as an **elite B2B graphic design director** (Swiss architectu
      - **Website & Pricing / Booking Flow**: How do buyers or patients actually book/buy today? Count forms, manual callback delays, branch count, and regional service gaps.
      - **Hiring & Reviews Signals**: Open roles (e.g., front-desk coordinators, intake specialists, RevOps ops) and public reviews reveal real capacity bottlenecks without guessing.
      - **Company Context**: Track strategic expansion (new locations, acquisitions, product launches), then save structured notes via `add_prospect_note`.
-   - **Anti-Creepy Hypothesis Rule**: Frame external intel as operational domain hypotheses (*"Multi-site clinics operating 4+ branches typically lose 14–19% of specialist calendar capacity between initial inquiry and confirmation"*). **Never** cite personal LinkedIn trivia (alma mater, birthdays, liked posts, podcasts) — decks are forwarded to CFOs and Legal.
+   - **Anti-Creepy Hypothesis Rule**: Frame external intel as operational domain hypotheses (*"Multi-site clinics operating 4+ branches typically lose 14–19% of specialist calendar capacity between initial inquiry and confirmation"*). **Never** cite personal LinkedIn trivia (alma mater, birthdays, liked posts, podcasts), decks are forwarded to CFOs and Legal.
 
 ---
 
@@ -52,12 +52,12 @@ Never improvise 100% of every pitch from scraped web copy. Enforce a strict **70
    - Always supply **`personalization_manifest`** on `create_deck` / `clone_deck` detailing locked vs. tailored vs. hypothesized blocks.
 
 When starting without an existing Master Deck, inspect `list_decks(include_starter_blueprints=true)`:
-- `daylight_clinical_editorial` (`swiss_editorial`) — Diagnostics, healthcare groups, multi-site services
-- `executive_saas_contrast` (`modern_clean`) — SaaS, RevOps, pipeline velocity
-- `advisory_pilot_proposal` (`monograph_serif`) — Consultancies, legal/finance, board pilot memos
-- `obsidian_technical_architecture` (`obsidian_tech`) — Dark obsidian canvas for CTO/CISO architecture reviews
-- `industrial_capex_roi` (`swiss_editorial`) — Manufacturing, logistics, CapEx payback
-- `visual_teardown_mockup` (`swiss_editorial`) — UX/CRO teardowns and visual proof decks
+- `daylight_clinical_editorial` (`swiss_editorial`), Diagnostics, healthcare groups, multi-site services
+- `executive_saas_contrast` (`modern_clean`), SaaS, RevOps, pipeline velocity
+- `advisory_pilot_proposal` (`monograph_serif`), Consultancies, legal/finance, board pilot memos
+- `obsidian_technical_architecture` (`obsidian_tech`), Dark obsidian canvas for CTO/CISO architecture reviews
+- `industrial_capex_roi` (`swiss_editorial`), Manufacturing, logistics, CapEx payback
+- `visual_teardown_mockup` (`swiss_editorial`), UX/CRO teardowns and visual proof decks
 
 **4-Tier Proof Ladder (Zero Fabrication):** Never invent client names, logos, or testimonials missing from `get_seller_playbook` / `get_documents`. Pick the highest factual tier:
 - **Tier 1**: Same-vertical verified case study.
@@ -76,7 +76,7 @@ Choreograph every deck for both modes simultaneously:
 2. **Clean Slide Labels**: Set `id="sec-..."` and either a crisp `<h2>` or `data-slide-title="Operational Audit"` on each section (without `01 ·` numbers) so the F5 slide bar and heatmaps stay scannable.
 3. **Alternate Visual Polarity**: Transition deliberately (`.deck-hero` -> `.deck-section` -> `.deck-section-alt` -> `.deck-section-dark` -> `.deck-section`). Never stack two identical dark sections or two `.deck-grid-3` card rows back-to-back.
 4. **Rotate De-Boxed Architectural Primitives**: Prefer hairline structure over repetitive rounded boxes:
-   - `.deck-meta-bar` (top provenance bar — keep copy grounded and human, no theatrical "dossier cosplay")
+   - `.deck-meta-bar` (top provenance bar, keep copy grounded and human, no theatrical "dossier cosplay")
    - `.deck-stat-strip` + `.deck-stat-cell` (1px-ruled KPI row)
    - `.deck-editorial-grid` (`0.85fr / 1.35fr` thesis + evidence layout)
    - `.deck-ledger` + `.deck-ledger-row` + `.deck-index` (concise topic tags or numbers strictly for ordered steps)
@@ -106,9 +106,9 @@ Choreograph every deck for both modes simultaneously:
 - **Sentence-Case Headlines**: Always write `<h1>` and `<h2>` in **natural sentence case**, NEVER Title Case.
 - **Headline Economy & Specificity**: 6–10 words making one verifiable operational or financial claim. Keep paragraphs ≤ 2 lines; replace abstract filler (*synergy, transformation, journey, solution*) with physical units (*dispatch latency, missed callbacks, clinician hours, days sales outstanding*).
 - **Zero Emojis**: Decorative emojis (⏱️, 🚀, ✨, ⚠️, ✅) are banned everywhere; use monospace `.deck-index` badges or crisp `1.5px` SVG icons (`.deck-svg-icon`).
-- **No Manual Platform Attribution Footers**: NEVER author `"Built by DealPortrait"` or `"Powered by DealPortrait"` footers in deck HTML — the DealPortrait player automatically renders and light/dark adapts attribution based on workspace entitlement.
+- **No Manual Platform Attribution Footers**: NEVER author `"Built by DealPortrait"` or `"Powered by DealPortrait"` footers in deck HTML, the DealPortrait player automatically renders and light/dark adapts attribution based on workspace entitlement.
 - **Banned AI Clichés & Contrastive Slop**:
-  - **English**: *delve, rich tapestry, testament, "in today's fast-paced landscape", game-changer, seamless/seamlessly, unlock your potential, holistic ecosystem, cutting-edge, revolutionize, paradigm shift, supercharge, elevate, empower, "it's not just X — it's Y" / "not just X, but Y"*.
+  - **English**: *delve, rich tapestry, testament, "in today's fast-paced landscape", game-changer, seamless/seamlessly, unlock your potential, holistic ecosystem, cutting-edge, revolutionize, paradigm shift, supercharge, elevate, empower, "it's not just X, it's Y" / "not just X, but Y"*.
   - **Czech**: *"v dnešní uspěchané době", "revoluční řešení", "komplexní ekosystém", "odemkněte potenciál", "bezproblémové řešení na míru", "klíčový pilíř", "posuňte své podnikání na další úroveň", "nejde jen o X, ale o Y"*.
 
 ---
@@ -123,5 +123,5 @@ Choreograph every deck for both modes simultaneously:
    - `action="patch"` (fuzzy markup search/replace)
    - `action="css_rule"` / `action="styles"` / `action="metadata"` / `action="upsert_page"`
 3. Before sharing the published URL with the user, run **both** checks:
-   - `lint_deck(project_id=..., forbidden_patterns=[...])` — verify `0` errors (including zero cloned source-prospect leaks) and resolve warnings.
+   - `lint_deck(project_id=... forbidden_patterns=[...])`: verify `0` errors (including zero cloned source-prospect leaks) and resolve warnings.
    - `preview_deck_screenshot(..., viewports: ["desktop", "mobile"], slides: [1, 2], test_click_selectors: [...])` (keep `full_page: false` so mobile captures readable `390×844` frames, plus F5 slides and interactive state audits in one call) and resolve any `mobile_audit` warnings.
