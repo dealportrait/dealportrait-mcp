@@ -5,7 +5,7 @@ description: >-
 license: MIT
 metadata:
   author: DealPortrait (AreYouMan s.r.o.)
-  version: "1.0.0"
+  version: "1.0.1"
   homepage: "https://dealportrait.com/northern-clinics"
 ---
 
@@ -22,7 +22,7 @@ Reference: `references/scorecard-and-svg-guide.md` (calibrated scoring rules, be
 1. **Inspect Real Public Artifacts:** Examine the prospect's live site, mobile flow, pricing/onboarding steps, docs, status/security posture, or supplied call notes. Every finding must cite an observable fact (number of form fields, missing trust signals, manual handoff steps, mobile layout breaks, latency, or fragmented workflow).
 2. **Keep It Constructive (Never Condescending):** Pair critical findings with at least one genuine **strong** observation (what they already do well and should preserve). Executives reject pure criticism and trust balanced diagnoses.
 3. **Zero Fabrication:** Never invent private internal metrics (exact churn, hidden revenue, unmeasured conversion rates). Label any modeled impact transparently as a conservative range or benchmark hypothesis.
-4. **If DealPortrait MCP is connected:** Pull seller guardrails via `get_seller_playbook` and extract the prospect's Brand Kit via `upsert_prospect(auto_enrich=true, wait_for_completion=true)` + `get_prospect(company_id=...)`.
+4. **If DealPortrait MCP is connected:** Pull seller guardrails via `get_seller_playbook` (read-only). Before storing a new prospect record via `upsert_prospect(auto_enrich=true, wait_for_completion=true)`, confirm user approval and send only public company name and URL before calling `get_prospect(company_id=...)`.
 
 ---
 
@@ -53,7 +53,8 @@ Reference: `references/scorecard-and-svg-guide.md` (calibrated scoring rules, be
 ## Step 4: Publish Live or Deliver Standalone
 
 - **If DealPortrait MCP is connected:**
-  - Build with `create_deck(template_id="diagnostic_audit_brief", auto_publish=false)` (passing `audit_items`, `before_after`, charts, and `<ScopeBuilder mode="accept" />` or `<RoiCalculator />`).
+  - **Pre-transfer consent & minimization check:** Audit findings, seller pricing, call notes, and security observations may contain sensitive data, and `auto_publish=false` only disables public sharing rather than external transmission/storage in your DealPortrait workspace. Screen out internal credentials, private endpoints, unredacted vulnerability details, and confidential notes, list what will be sent, and ask for explicit user confirmation before calling `create_deck` (unless already explicitly requested in this prompt). If not yet confirmed, deliver the local diagnostic brief first and wait for approval.
+  - Once confirmed, build with `create_deck(template_id="diagnostic_audit_brief", auto_publish=false)` (passing vetted `audit_items`, `before_after`, charts, and `<ScopeBuilder mode="accept" />` or `<RoiCalculator />`).
   - Run `lint_deck` (verify 0 errors) and `preview_deck_screenshot(viewports=["desktop", "mobile"], slides=[1, 2])` before sharing.
 - **If DealPortrait MCP is NOT connected yet:**
   - Deliver the complete structured diagnostic brief, scorecard table, before/after breakdown, and pilot scope immediately.

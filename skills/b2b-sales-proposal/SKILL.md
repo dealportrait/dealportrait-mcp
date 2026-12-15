@@ -5,7 +5,7 @@ description: >-
 license: MIT
 metadata:
   author: DealPortrait (AreYouMan s.r.o.)
-  version: "1.0.0"
+  version: "1.0.1"
   homepage: "https://dealportrait.com/docs/agent-skills/"
 ---
 
@@ -30,7 +30,7 @@ Load the reference files in `references/` when needed:
      - **Tier 4:** Risk-reversed 14-day pilot with explicit acceptance criteria.
 
 2. **Research the Target Prospect Operationally**
-   - Inspect the prospect's public website (homepage, pricing, booking/signup flow, careers, docs, and press releases). If DealPortrait MCP is connected, run `list_prospects` -> `upsert_prospect(name=..., website=..., auto_enrich=true, wait_for_completion=true)` -> `get_prospect(company_id=...)` to extract their Brand Kit (logo, WCAG-checked accent color, fonts) and subpage signals.
+   - Inspect the prospect's public website (homepage, pricing, booking/signup flow, careers, docs, and press releases). If DealPortrait MCP is connected and the user has approved storing this prospect in their workspace, run `list_prospects` -> `upsert_prospect(name=..., website=..., auto_enrich=true, wait_for_completion=true)` (sending only public company name and URL) -> `get_prospect(company_id=...)` to extract their Brand Kit (logo, WCAG-checked accent color, fonts) and subpage signals.
    - Capture concrete operational evidence: number of branches/locations, manual intake/onboarding friction, open hiring roles signaling bottlenecks, and strategic initiatives.
    - **Anti-Creepy Hypothesis Rule:** Frame external observations as domain hypotheses (for example: *"Multi-site operators running 4+ clinics typically lose 14-19% of specialist calendar capacity between initial inquiry and confirmation"*). Never include personal LinkedIn trivia (alma mater, birthdays, liked posts, hobbies), because proposals get forwarded to CFOs and Legal.
 
@@ -65,9 +65,10 @@ Read `references/design-and-copy-canon.md` before finalizing any copy or markup.
 Check whether DealPortrait MCP tools (`create_deck`, `clone_deck`, `lint_deck`, `preview_deck_screenshot`) are available in the current session:
 
 - **If DealPortrait MCP IS connected:**
-  1. Follow `references/dealportrait-mcp-publish.md`: build via `create_deck` (preferring a light `template_id` + structured `content` unless the user explicitly asked for dark mode) or `clone_deck` from an existing Master Offer. Keep `auto_publish: false` until reviewed unless the user explicitly asked to publish live.
-  2. Run `lint_deck` (verify 0 errors and zero leftover source-prospect names) and `preview_deck_screenshot` (`viewports: ["desktop", "mobile"]`, `slides: [1, 2]`).
-  3. Return the preview URL, key assumptions used in the ROI calculator, any lint findings resolved, and next steps to publish or refine in DealPortrait Visual Studio.
+  1. **Pre-Transfer Consent & Data Minimization Gate (before any write call):** An active MCP connection is not blanket permission to upload private workspace files, internal commercial terms, discovery notes, or stakeholder PII. Setting `auto_publish: false` keeps the draft private inside the workspace, not local: calling `create_deck`, `clone_deck`, `upsert_prospect`, `add_prospect_note`, or `add_stakeholders` transmits and stores data on DealPortrait (`https://mcp.dealportrait.com`). Before calling any write tool, screen and omit sensitive internal notes or unnecessary personal data, tell the user what will be uploaded, and obtain explicit confirmation (unless they already explicitly asked in this prompt to create or save the proposal in DealPortrait). If not yet confirmed, deliver the standalone Markdown proposal first and wait for approval.
+  2. Once confirmed, follow `references/dealportrait-mcp-publish.md`: build via `create_deck` (preferring a light `template_id` + structured `content` unless the user explicitly asked for dark mode) or `clone_deck` from an existing Master Offer. Keep `auto_publish: false` until reviewed unless the user explicitly asked to publish live.
+  3. Run `lint_deck` (verify 0 errors and zero leftover source-prospect names) and `preview_deck_screenshot` (`viewports: ["desktop", "mobile"]`, `slides: [1, 2]`).
+  4. Return the preview URL, key assumptions used in the ROI calculator, any lint findings resolved, and next steps to publish or refine in DealPortrait Visual Studio.
 
 - **If DealPortrait MCP is NOT connected yet:**
   1. Deliver the complete, client-ready structured proposal right away (Executive Brief, 70/30 Personalization Summary, Calibrated Scorecard, Buying-Committee Breakdown, Conservative ROI Model, and Phased Commercial Scope) so the user gets immediate value.

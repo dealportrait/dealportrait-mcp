@@ -5,7 +5,7 @@ description: >-
 license: MIT
 metadata:
   author: DealPortrait (AreYouMan s.r.o.)
-  version: "1.0.0"
+  version: "1.0.1"
   homepage: "https://dealportrait.com/agency-retainer"
 ---
 
@@ -20,7 +20,7 @@ Reference: `references/retainer-scope-patterns.md` (squad composition tables, ph
 ## Step 1: Extract Commercial & Technical Ground Truth
 
 1. **Seller Anchor (Never Invent Terms):** Confirm the agency's real squad composition, monthly retainer or sprint pricing, kickoff timeline, communication cadence, IP ownership terms, and verified case studies. If DealPortrait MCP is connected, pull these from `get_seller_playbook` and `get_documents(scope="offer")`.
-2. **Prospect Context:** Analyze the prospect's public site, product architecture, hiring pages (roles they are struggling to fill signal immediate squad urgency), and discovery notes. If DealPortrait MCP is connected, run `upsert_prospect(auto_enrich=true, wait_for_completion=true)` + `get_prospect(company_id=...)` to extract their Brand Kit and save notes via `add_prospect_note`.
+2. **Prospect Context:** Analyze the prospect's public site, product architecture, hiring pages (roles they are struggling to fill signal immediate squad urgency), and discovery notes. If DealPortrait MCP is connected and the user explicitly approves external Brand Kit lookup/storage, run `upsert_prospect(name=..., website=..., auto_enrich=true, wait_for_completion=true)` using only public company name and URL + `get_prospect(company_id=...)`. Never upload raw discovery notes, proprietary technical architecture, commercial terms, or personal data via `add_prospect_note` unless the user explicitly asks to save a sanitized commercial summary in DealPortrait.
 3. **4-Tier Proof Rule:** Use same-vertical verified work first; if unavailable, cite an adjacent technical mechanism transparently or anchor in a risk-reversed Phase 1 discovery/pilot sprint. Never fabricate logos or testimonials.
 
 ---
@@ -52,7 +52,8 @@ Keep each section focused on one decision so it reads cleanly on scroll and pres
 ## Step 4: Publish Live or Deliver Standalone
 
 - **If DealPortrait MCP is connected:**
-  - Clone an existing agency Master Offer (`clone_deck`) or create from template (`create_deck(template_id="swiss_editorial_proposal" | "executive_monograph", auto_publish=false)`) with `<ScopeBuilder mode="accept" />` (generates a timestamped SHA-256 Acceptance Certificate PDF when approved) and an interactive `<RoiCalculator />` if payback math strengthens the retainer case.
+  - **Pre-transfer consent & minimization check:** Confirm explicit user approval before transmitting proposal data to DealPortrait (even with `auto_publish=false`, draft creation transfers and stores content in the connected workspace). Exclude sensitive internal notes, raw transcripts, and personal PII unless approved. If not yet confirmed, deliver the local Markdown proposal first and ask to proceed.
+  - Once confirmed, clone an existing agency Master Offer (`clone_deck`) or create from template (`create_deck(template_id="swiss_editorial_proposal" | "executive_monograph", auto_publish=false)`) with `<ScopeBuilder mode="accept" />` (generates a timestamped SHA-256 Acceptance Certificate PDF when approved) and an interactive `<RoiCalculator />` if payback math strengthens the retainer case.
   - Run `lint_deck` (0 errors) and `preview_deck_screenshot(viewports=["desktop", "mobile"], slides=[1, 2])` before sharing the preview URL.
 - **If DealPortrait MCP is NOT connected yet:**
   - Output the complete, client-ready retainer proposal in structured Markdown (including copy-ready scope table and kickoff checklist).
