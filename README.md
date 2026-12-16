@@ -69,6 +69,15 @@ Pair the MCP server with the open commercial playbooks (`b2b-sales-proposal`, `a
 npx skills add dealportrait/skills -g
 ```
 
+### Official CLI for Terminal & Local Shell Agents (`npm`)
+
+For **OpenClaw**, **Claude Code**, **Codex CLI**, or CI without MCP config files, install the MIT-licensed CLI from [dealportrait/cli](https://github.com/dealportrait/cli) (OAuth 2.1 browser login + `--json` + `--file -` stdin piping):
+
+```bash
+npm install -g dealportrait
+dealportrait login
+```
+
 ### Headless Agents, CI & Clay (Bearer Keys)
 
 Issue a workspace-scoped key (`csmcp_live_...`) or personal multi-workspace key (`dpmcp_user_...`) in **DealPortrait Studio → Settings → MCP Access & OAuth 2.1**, then pass `Authorization: Bearer <your_key>`. Personal keys support switching workspaces mid-session via `switch_workspace` and calling the REST Blueprint API (`/v1/blueprints/{id}/schema` and `/v1/blueprints/{id}/render`).
@@ -85,7 +94,8 @@ Issue a workspace-scoped key (`csmcp_live_...`) or personal multi-workspace key 
 
 - **Website:** https://dealportrait.com
 - **Create Free Account:** https://app.dealportrait.com/register
-- **Documentation & Support:** https://dealportrait.com/docs/mcp-server/ · https://dealportrait.com/docs/agent-skills/
+- **Documentation & Support:** https://dealportrait.com/docs/mcp-server/ · https://dealportrait.com/docs/cli/ · https://dealportrait.com/docs/agent-skills/
+- **Official CLI (`npm install -g dealportrait`):** https://github.com/dealportrait/cli
 - **Open Agent Skills (`skills.sh`):** https://github.com/dealportrait/skills
 - **Official MCP Registry (`com.dealportrait/mcp` · v1.5.2):** https://registry.modelcontextprotocol.io/v0.1/servers?search=com.dealportrait/mcp
 - **Glama MCP Connector (TDQS Grade A):** https://glama.ai/mcp/connectors/com.dealportrait/mcp
