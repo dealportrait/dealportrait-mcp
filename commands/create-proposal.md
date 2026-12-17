@@ -9,12 +9,13 @@ Build a new unpublished DealPortrait Buyer Room for the prospect specified by th
 
 ## Workflow
 
-1. **Load workspace & offer truth**:
+1. **Pre-transfer consent & workspace truth**:
+   - Confirm user approval before transmitting workspace context, stakeholder PII, or draft proposal data to DealPortrait (`auto_publish: false` disables public link access, not workspace storage). Screen out raw transcripts and internal margin notes.
    - Call `get_session` to confirm the active workspace.
    - Call `get_seller_playbook` (matching the target buyer language) and `get_documents(scope="offer")` to ground pricing, case studies, and booking links.
 2. **Research prospect & extract Brand Kit**:
-   - Call `list_prospects`; if not already saved, call `upsert_prospect` with `auto_enrich: true` and `wait_for_completion: true`, then inspect `get_prospect` for logo URLs, palette tokens, typography, and discovered stakeholders.
-   - Persist relevant buying-committee contacts via `add_stakeholders` when provided or discovered.
+   - Call `list_prospects`; if not already saved (and approved), call `upsert_prospect` with public company name/URL, `auto_enrich: true`, and `wait_for_completion: true`, then inspect `get_prospect` for logo URLs, palette tokens, typography, and discovered stakeholders.
+   - Persist approved buying-committee contacts via `add_stakeholders` only when requested or confirmed.
 3. **Draft co-branded Buyer Room (`auto_publish: false`)**:
    - Call `create_deck` using the best-fitting template (`swiss_editorial_proposal`, `executive_monograph`, `modern_saas_room`, `diagnostic_audit_brief`, or `obsidian_telemetry`) bound to the prospect's `company_id`.
    - Include a specific Why-Now diagnosis, calibrated `<AuditScorecard />` or chart, buying-committee tabs, conservative `<RoiCalculator />`, and `<ScopeBuilder mode="accept" />` grounded strictly in Seller Playbook pricing.

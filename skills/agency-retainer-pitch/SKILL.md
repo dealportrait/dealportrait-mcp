@@ -5,7 +5,7 @@ description: >-
 license: MIT
 metadata:
   author: DealPortrait (AreYouMan s.r.o.)
-  version: "1.1.1"
+  version: "1.1.2"
   homepage: "https://dealportrait.com/agency-retainer"
 ---
 

@@ -9,8 +9,9 @@ Duplicate a proven Master Offer deck in DealPortrait for a new target prospect w
 
 ## Workflow
 
-1. **Select source deck & target prospect**:
-   - Call `list_decks` to identify the approved Master Offer deck and `list_prospects` to find or create (`upsert_prospect` with `auto_enrich: true`) the target prospect company.
+1. **Pre-transfer consent & source deck selection**:
+   - Confirm explicit user approval before writing prospect records or cloned decks to DealPortrait (`auto_publish: false` disables public link access, not external workspace storage), and exclude sensitive internal notes or unnecessary PII.
+   - Call `list_decks` to identify the approved Master Offer deck and `list_prospects` to find or create (`upsert_prospect` with public company name/URL and `auto_enrich: true`) the target prospect company.
    - Read `get_prospect` for the target company's Brand Kit and public context.
 2. **Clone cleanly (`auto_publish: false`)**:
    - Call `clone_deck` with `source_project_id`, target `company_id`, `palette_source: "auto"`, `preserve_source_custom_css: true`, `remap_source_accent_hex: true`, and `auto_publish: false`.
