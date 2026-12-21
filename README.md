@@ -25,7 +25,7 @@ See live output built with DealPortrait: test the scrolling web view, press **F5
 | :--- | :--- | :--- |
 | **MCP Config** | [`.mcp.json`](./.mcp.json) | Connects Cursor, Claude Code, and compatible clients to `https://mcp.dealportrait.com/mcp` via Streamable HTTP + OAuth 2.1 PKCE. |
 | **Plugin Manifests** | [`plugin.json`](./plugin.json) · [`.cursor-plugin/plugin.json`](./.cursor-plugin/plugin.json) · [`.claude-plugin/marketplace.json`](./.claude-plugin/marketplace.json) | Portable Open Plugins (`agent-plugins.org`), Cursor Directory, and Claude Code Marketplace manifests. |
-| **Agent Skills (`6` skills)** | [`skills/`](./skills) · [dealportrait/skills](https://github.com/dealportrait/skills) | Full DealPortrait MCP architect (`dealportrait`) plus 5 vertical standalone + CLI/MCP skills (`b2b-sales-proposal`, `agency-retainer-pitch`, `audit-to-offer`, `saas-roi-business-case`, `proposal-autopilot`). Install standalone via `npx skills add dealportrait/skills -g`. |
+| **Agent Skills (`7` skills)** | [`skills/`](./skills) · [dealportrait/skills](https://github.com/dealportrait/skills) | Full DealPortrait MCP architect (`dealportrait`) plus 6 vertical standalone + CLI/MCP skills (`b2b-sales-proposal`, `agency-retainer-pitch`, `audit-to-offer`, `saas-roi-business-case`, `proposal-autopilot`, `abm-proposal-campaign`). Install standalone via `npx skills add dealportrait/skills -g`. |
 | **Authoring Rule** | [`rules/dealportrait.mdc`](./rules/dealportrait.mdc) | Guardrails preventing ungrounded pricing, source-prospect leaks, and premature publishing. |
 | **Slash Commands** | [`commands/`](./commands) | `/create-proposal`, `/clone-master-offer`, and `/check-deal-signals`. |
 | **Specialized Agent** | [`agents/proposal-architect.md`](./agents/proposal-architect.md) | End-to-end B2B proposal architect persona. |
@@ -63,7 +63,7 @@ Connect **DealPortrait** under **ChatGPT → Settings → Apps** (`https://mcp.d
 
 ### Install the Official Sales Proposal Skills (`skills.sh`)
 
-Pair the MCP server with the open commercial playbooks (`b2b-sales-proposal`, `agency-retainer-pitch`, `audit-to-offer`, `saas-roi-business-case`, and `proposal-autopilot`) from [dealportrait/skills](https://github.com/dealportrait/skills):
+Pair the MCP server with the open commercial playbooks (`b2b-sales-proposal`, `agency-retainer-pitch`, `audit-to-offer`, `saas-roi-business-case`, `proposal-autopilot`, and `abm-proposal-campaign`) from [dealportrait/skills](https://github.com/dealportrait/skills):
 
 ```bash
 npx skills add dealportrait/skills -g

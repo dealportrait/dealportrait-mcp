@@ -5,7 +5,7 @@
     "email": "hello@dealportrait.com"
   },
   "metadata": {
-    "description": "DealPortrait MCP server & Open Plugin with 5 B2B sales proposal skills for Claude Code, Cursor, Codex, Antigravity, and ChatGPT.",
+    "description": "DealPortrait MCP server & Open Plugin with 7 B2B sales proposal skills for Claude Code, Cursor, Codex, Antigravity, and ChatGPT.",
     "version": "1.5.2",
     "homepage": "https://dealportrait.com/docs/mcp-server/"
   },
@@ -13,7 +13,7 @@
     {
       "name": "dealportrait",
       "source": "./",
-      "description": "Connect your agent to DealPortrait MCP (https://mcp.dealportrait.com/mcp) with 5 B2B sales proposal skills, authoring guardrails, slash commands, and a Proposal Architect agent.",
+      "description": "Connect your agent to DealPortrait MCP (https://mcp.dealportrait.com/mcp) with 7 B2B sales proposal skills, authoring guardrails, slash commands, and a Proposal Architect agent.",
       "version": "1.5.2",
       "author": {
         "name": "DealPortrait (AreYouMan s.r.o.)",
@@ -37,7 +37,8 @@
         "./skills/agency-retainer-pitch",
         "./skills/audit-to-offer",
         "./skills/saas-roi-business-case",
-        "./skills/proposal-autopilot"
+        "./skills/proposal-autopilot",
+        "./skills/abm-proposal-campaign"
       ]
     }
   ]

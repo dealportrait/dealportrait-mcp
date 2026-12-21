@@ -1,11 +1,11 @@
 ---
 name: proposal-autopilot
 description: >-
-  Runs a repeatable end-to-end B2B proposal and buyer-signal follow-up pipeline from a prospect URL or lead list: researches accounts, builds 70/30 personalized proposal drafts, runs copy, WCAG contrast, and screenshot QA, monitors buyer views, pricing dwell times, and ?u= internal forwards via DealPortrait CLI or MCP, and drafts warm follow-up emails for human approval.
+  Runs a repeatable B2B proposal and buyer-signal follow-up pipeline: builds 70/30 personalized proposal drafts, runs WCAG and screenshot QA, monitors views, pricing dwell, and ?u= forwards via DealPortrait CLI or MCP, and drafts warm follow-up emails for approval.
 license: MIT
 metadata:
   author: DealPortrait (AreYouMan s.r.o.)
-  version: "1.0.0"
+  version: "1.1.0"
   homepage: "https://dealportrait.com/docs/cli/"
 ---
 
@@ -32,8 +32,9 @@ Load `references/signal-followup-playbook.md` for exact CLI and MCP command mapp
 ## Stage 1: Anchor Seller Truth & Lead Intake
 
 1. **Load Real Seller Positioning First:**
-   - Pull verified services, pricing tiers, guarantees, case studies, and booking URL from local offer docs or via `dealportrait playbook get --json` / `get_seller_playbook`.
+   - Pull verified services, pricing tiers, guarantees, case studies, and booking URL from local offer docs or via `dealportrait playbook get [--offer <slug>] --json` / `get_seller_playbook(offer_id=...)`.
    - Follow the **4-Tier Proof Ladder**: (1) same-vertical verified case study, (2) adjacent-mechanism case study explained transparently, (3) first-principles workflow mechanics with conservative ROI math, or (4) fixed-scope 14-day pilot with explicit acceptance criteria.
+   - **Running a multi-account vertical cohort campaign (5 to 25+ accounts)?** Use the companion `abm-proposal-campaign` skill to configure a cohort Offer Playbook, research and approve the shortlist, handle blocked-site Brand Kits, approve one Master Blueprint, batch-render drafts, and export a sequencer CSV, then return here for ongoing `?u=` buyer-signal monitoring.
 2. **Accept Single Account or Small Batch (1 to 10 Prospects):**
    - Collect company name, public website URL, target buyer role (for example COO, CFO, VP Engineering), and any sanitized discovery notes.
    - If the workspace already has an approved Master Offer or Blueprint (`dealportrait decks list --json` or `dealportrait blueprints list --json`), prefer cloning (`70/30` split) or deterministic Blueprint rendering over authoring from scratch.
