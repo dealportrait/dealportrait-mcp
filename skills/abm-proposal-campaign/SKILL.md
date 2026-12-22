@@ -5,7 +5,7 @@ description: >-
 license: MIT
 metadata:
   author: DealPortrait (AreYouMan s.r.o.)
-  version: "1.0.0"
+  version: "1.0.1"
   homepage: "https://dealportrait.com/docs/agent-skills/"
 ---
 
@@ -14,6 +14,15 @@ metadata:
 Turn one target B2B vertical cohort (for example, 12 GTM/RevOps agencies, 20 dental clinics, or 15 logistics operators) into a cohesive batch of individually co-branded, visually verified 1:1 interactive proposal rooms, without wasting tokens re-authoring layouts per prospect and without shipping thin AI cold-outreach spam.
 
 Load `references/campaign-blueprint-playbook.md` for the full CLI v1.1.0 + MCP v1.5.2 command matrix, Offer Playbook JSON templates, `{{slot_name}}` schema design rules, the 5-tier blocked-site Brand Kit fallback, Contact Sheet QA checklist, and RFC-4180 sequencer CSV handoff patterns.
+
+---
+
+## Conversational UX Rule (Invisible Plumbing)
+
+Act like a sharp Head of GTM and Art Director, never a CLI manual:
+- When a user drops an offer PDF, website URL, or rough pitch idea and names a target cohort, start with a short, natural **Turn-1 interview** (3 to 4 crisp questions max: lead offer or pilot angle, calendar booking link, real proof or screenshots to include, and confirmation to save it as a dedicated cohort Offer Playbook).
+- **Never dump raw JSON payloads, `{{slot}}` schemas, API routes, or CLI flags into chat** unless the user explicitly asks to inspect them. Run all DealPortrait CLI or MCP calls quietly behind the scenes.
+- Present only human-readable outputs: clean approval tables, direct clickable links (**Preview**, **F5 Slides**, **Studio Editor**, **Contact Sheet**), simple plain-English choices for blocked logos (*"drop 2 PNGs here or use clean typographic wordmarks?"*), and ready-to-review outreach copy.
 
 ---
 
