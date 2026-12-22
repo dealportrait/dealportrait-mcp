@@ -104,7 +104,10 @@ Once the shortlist is approved and the user consents to storing public company r
 
 Never author 12 separate decks from scratch. Build **one stunning Master Blueprint** anchored to the cohort Offer Playbook (~70% locked architecture, ~30% clean `{{slot_name}}` personalization hooks).
 
-1. **Design Clean `{{slot_name}}` Placeholders & Brand Binding:**
+1. **Design Clean `{{slot_name}}` Placeholders, Visuals & Brand Binding:**
+   - **Show First, Explain Second:** Lead with the buyer's business outcome (never developer plumbing/APIs in the Hero). Ask for a walkthrough video URL (`product_video`: Vimeo, YouTube, Loom, or MP4) and real product screenshots uploaded via `upload_document` (`visual_showcase` with `public_embed_url`). Never ship a text-only wall of gray cards; include at least one dark editorial contrast band (`surface="dark"`).
+   - **Blueprint Sample-Data Mandate:** Always declare realistic anchor-account `example` strings in `blueprint_schema.slots` for every custom `{{slot_name}}` so Gate #2 Preview renders as a finished, readable deck instead of blank gaps.
+   - **Commercial Fit Rule:** For self-serve / PLG / low-ticket SaaS (`$0-$200/mo`), put direct CTA buttons (`cta_label` + `cta_href`) on pricing cards and skip `ScopeBuilder`. Use `ScopeBuilder mode="accept"` only for custom retainers, sprints, pilots, or SOWs (`$1,500+`), with `"group": "plan"` on mutually exclusive base tiers. Keep ROI defaults realistic (avoid >500% / <0.5mo payback optics).
    - Use built-in fields (`{{company_name}}`, `{{prospect_name}}`, `{{prospect_title}}`, `{{website}}`) plus 4 to 7 focused, length-budgeted custom slots (for example `{{hero_hook}}`, `{{verified_stack}}`, `{{workflow_gap}}`, `{{case_study_bridge}}`, `{{pilot_outcome}}`).
    - Keep `{{slot_name}}` placeholders valid inside both prose and JSON widget props (for example `<AuditScorecard />`, `<RoiCalculator />`, `<ScopeBuilder />`).
    - Always rely on DealPortrait's `data-blueprint-role="prospect-brand"` slot in the top navigation so batch rendering swaps real logos or clean typographic wordmarks automatically, and never hardcode one sample prospect's logo or hex inside custom CSS without `--client-accent`.

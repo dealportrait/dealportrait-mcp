@@ -48,13 +48,14 @@ Never improvise 100% of every pitch from scratch. Enforce a strict **70/30 split
   2. **Operational Scorecard / Diagnostic Evidence:** 3-4 calibrated findings (`critical`, `warning`, `strong`) paired with concrete fixes and expected impact.
   3. **System or Workflow Visual:** One clear before/after workflow or architecture diagram showing how the change fits their real stack.
   4. **Buying-Committee Role Lenses:** Separate tabs or views for the 3 stakeholders who decide (for example: *Operations*, *Finance & ROI*, *IT & Security*) so your champion can forward one link internally.
-  5. **Transparent ROI Calculator & Scope Sign-Off:** Conservative, buyer-adjustable inputs (team size, hourly cost, weekly hours recovered) paired with phased commercial scope and a clear next step.
+  5. **Transparent ROI Calculator & Right Closing Mechanism:** Conservative, buyer-adjustable inputs (avoid >500% / <0.5mo payback optics) paired with the right closing action: direct CTA links on pricing cards for self-serve/PLG SaaS (`$0-$200/mo`), or `ScopeBuilder mode="accept"` (with `"group": "plan"` on mutually exclusive tiers and checkboxes only for add-ons) for custom retainers, pilots, and SOWs (`$1,500+`).
 
 ---
 
 ## Phase 3: Executive Copy & Visual Discipline
 
 Read `references/design-and-copy-canon.md` before finalizing any copy or markup. Always enforce:
+- **Show First, Explain Second:** Lead with buyer revenue/operational outcomes in the Hero (never developer plumbing first). Embed a walkthrough video (`product_video`: Vimeo, YouTube, Loom, or MP4) and real product screenshots (`visual_showcase`) early, and vary light/dark polarity with at least one dark editorial contrast band (`surface="dark"`).
 - **Natural sentence-case headlines** (`H1` and `H2`), never Title Case.
 - **Concrete physical units** (hours/week, days to onboard, missed callbacks, annual capacity value), never vague abstractions (*synergy, transformation, holistic ecosystem, game-changer*).
 - **Zero decorative emojis** and **zero em dashes**; use periods, commas, colons, parentheses, or short hyphens.
