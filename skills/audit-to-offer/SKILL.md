@@ -5,7 +5,7 @@ description: >-
 license: MIT
 metadata:
   author: DealPortrait (AreYouMan s.r.o.)
-  version: "1.1.3"
+  version: "1.1.4"
   homepage: "https://dealportrait.com/northern-clinics"
 ---
 
@@ -22,7 +22,7 @@ Reference: `references/scorecard-and-svg-guide.md` (calibrated scoring rules, be
 ## Step 1: Conduct Evidence-Based Diagnostic Research
 
 1. **Inspect Real Public Artifacts:** Examine the prospect's live site, mobile flow, pricing/onboarding steps, docs, status/security posture, or supplied call notes. Every finding must cite an observable fact (number of form fields, missing trust signals, manual handoff steps, mobile layout breaks, latency, or fragmented workflow).
-2. **Keep It Constructive (Never Condescending):** Pair critical findings with at least one genuine **strong** observation (what they already do well and should preserve). Executives reject pure criticism and trust balanced diagnoses.
+2. **Keep It Objective & Evidence-Driven:** Document verified strengths alongside verified issues without forcing quotas or inventing either. Never exaggerate defects to create sales pressure and never downplay real security or reliability risks.
 3. **Zero Fabrication:** Never invent private internal metrics (exact churn, hidden revenue, unmeasured conversion rates). Label any modeled impact transparently as a conservative range or benchmark hypothesis.
 4. **If DealPortrait MCP is connected:** Pull seller guardrails via `get_seller_playbook` (read-only). Before storing a new prospect record via `upsert_prospect(auto_enrich=true, wait_for_completion=true)`, confirm user approval and send only public company name and URL before calling `get_prospect(company_id=...)`.
 
@@ -32,7 +32,7 @@ Reference: `references/scorecard-and-svg-guide.md` (calibrated scoring rules, be
 
 1. **Diagnostic Cover (Hero):** Sentence-case headline stating the primary gap and payoff (for example: *"Cut multi-clinic intake friction without touching hospital IT"*). Include scope of audit (date, surfaces reviewed, key takeaway).
 2. **Calibrated Audit Scorecard (4 to 6 Findings):**
-   - Rate each area explicitly as `critical` (score 1-4), `warning` (score 5-6), or `strong` (score 8-9).
+   - Rate each area strictly from observed evidence as `critical` (score 1-4), `warning` (score 5-6), or `strong` (score 8-10). Never force a preset distribution of severities; if no critical issue exists, state that honestly.
    - For every item, provide 4 tight fields: **Finding** (what we observed), **Business Cost** (why it matters), **Fix** (concrete change), and **Expected Impact** (conservative range or operational unit).
 3. **Before vs. After Mechanism (Visual Teardown):**
    - Contrast the current fragmented workflow against the proposed streamlined path (showing eliminated manual hops, latency drops, or clearer buyer steps).
