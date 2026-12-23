@@ -5,7 +5,7 @@ description: >-
 license: MIT
 metadata:
   author: DealPortrait (AreYouMan s.r.o.)
-  version: "1.0.2"
+  version: "1.0.3"
   homepage: "https://dealportrait.com/docs/agent-skills/"
 ---
 
@@ -15,7 +15,7 @@ metadata:
 
 Turn one target B2B vertical cohort (for example, 12 GTM/RevOps agencies, 20 dental clinics, or 15 logistics operators) into a cohesive batch of individually co-branded, visually verified 1:1 interactive proposal rooms, without wasting tokens re-authoring layouts per prospect and without shipping thin AI cold-outreach spam.
 
-Load `references/campaign-blueprint-playbook.md` for the full CLI v1.1.0 + MCP v1.5.2 command matrix, Offer Playbook JSON templates, `{{slot_name}}` schema design rules, the 5-tier blocked-site Brand Kit fallback, Contact Sheet QA checklist, and RFC-4180 sequencer CSV handoff patterns.
+Load `references/campaign-blueprint-playbook.md` for the full CLI v1.1.2 + MCP v1.5.2 command matrix, Offer Playbook JSON templates, `{{slot_name}}` schema design rules, the 5-tier blocked-site Brand Kit fallback, Contact Sheet QA checklist, and RFC-4180 sequencer CSV handoff patterns.
 
 ---
 
