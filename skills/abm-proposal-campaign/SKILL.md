@@ -107,9 +107,13 @@ Never author 12 separate decks from scratch. Build **one stunning Master Bluepri
 1. **Design Clean `{{slot_name}}` Placeholders, Visuals & Brand Binding:**
    - **Show First, Explain Second:** Lead with the buyer's business outcome (never developer plumbing/APIs in the Hero). Use structured `content.product_video` (Vimeo, YouTube, Loom, or MP4) and real product screenshots uploaded via `upload_document` / `dealportrait documents upload` (single-file uploads return top-level `public_embed_url`) inside `content.visual_showcase`. Never ship a text-only wall of gray cards; include at least one dark editorial contrast band (`surface="dark"`).
    - **Structured v2 Blueprint Fields:** Populate `tiers[].cta_label` + `tiers[].cta_href`, `contact_summary`, `roi_max_team`, and `section_order` (omitting `diagnostic` skips it cleanly with zero boilerplate). Clean up discarded draft Blueprints with `dealportrait decks delete <deck_id> --yes`.
-   - **Blueprint Sample-Data Mandate:** Always declare realistic anchor-account `example` strings in `blueprint_schema.slots` for every custom `{{slot_name}}` so Gate #2 Preview renders as a finished, readable deck instead of blank gaps.
+   - **6 to 8 Bulletproof Slots, Zero Mad-Libs Rule:**
+     - Always use DealPortrait's **built-in fields** (`{{company_name}}`, `{{website}}`, `{{website_domain}}`, `{{prospect_name}}`, `{{prospect_title}}`, `{{prospect_email}}`) instead of inventing duplicate aliases (`{{agency_name}}`, `{{agency_website}}`, `{{recipient_first_name}}`). Built-ins auto-hydrate from `company_id` without duplicating fields in Clay/batch payloads.
+     - Ban fragile mid-sentence noun fragments (`{{core_offer}}`, `{{sample_prospect_name}}`) and optional parenthesized wrappers (`({{recipient_role}})`, `[{{tag}}]`), which collapse into broken grammar or empty `()` at 100+ rows. Use **complete-sentence slots** (`{{hero_headline}}`, `{{workflow_gap_note}}`, `{{agency_upsell_angle}}`, `{{evidence_line}}`) plus one safe pre-formatted fallback slot (`{{recipient_line}}` -> `"Alex Vacca, Founder"` or `"Leadership Team"`).
+     - Never make the Hero `<h1>` a static sentence with one tool slot (`Your {{primary_trigger_tool}} stack...`) when most accounts share the same tool; make the full `<h1>` a length-budgeted `{{hero_headline}}` slot instead.
+     - Never put `{{slot}}` placeholders inside fixed-width inline `<svg><text>` nodes (SVG text cannot wrap and clips on long values). Use universal SVG labels or responsive HTML CSS grids for variable-length strings.
+   - **Blueprint Sample-Data Mandate (At Draft Creation):** Always supply `blueprint_schema.slots` with realistic anchor-account `example` strings immediately on draft creation (even before toggling `is_blueprint: true`) so Preview and Visual Studio render finished copy instead of `[Bracketed Tokens]`.
    - **Commercial Fit Rule:** For self-serve / PLG / low-ticket SaaS (`$0-$200/mo`), put direct CTA buttons (`cta_label` + `cta_href`) on pricing cards and skip `ScopeBuilder`. Use `ScopeBuilder mode="accept"` only for custom retainers, sprints, pilots, or SOWs (`$1,500+`), with `"group": "plan"` on mutually exclusive base tiers. Keep ROI defaults realistic (avoid >500% / <0.5mo payback optics).
-   - Use built-in fields (`{{company_name}}`, `{{prospect_name}}`, `{{prospect_title}}`, `{{website}}`) plus 4 to 7 focused, length-budgeted custom slots (for example `{{hero_hook}}`, `{{verified_stack}}`, `{{workflow_gap}}`, `{{case_study_bridge}}`, `{{pilot_outcome}}`).
    - Keep `{{slot_name}}` placeholders valid inside both prose and JSON widget props (for example `<AuditScorecard />`, `<RoiCalculator />`, `<ScopeBuilder />`).
    - Always rely on DealPortrait's `data-blueprint-role="prospect-brand"` slot in the top navigation so batch rendering swaps real logos or clean typographic wordmarks automatically, and never hardcode one sample prospect's logo or hex inside custom CSS without `--client-accent`.
 2. **Create Draft Blueprint (`auto_publish: false`, `is_blueprint: true`):**
@@ -134,10 +138,12 @@ Once the user approves the Master Blueprint:
 1. **Assemble Verified Batch Payload (`batch-payload.json`):**
    - Include `company_id` for every account (triggers automatic Brand Kit hydration: light/dark logo, WCAG-checked accent, heading/body fonts, website), plus `company_name`, `prospect_name`, `prospect_title`, and concise, verified `slots` respecting every `max_chars` budget.
    - Split cohorts larger than 25 accounts into deterministic chunks of up to 25 items per call (using the same `batch_id` or clearly numbered wave names).
-2. **Render Drafts (`auto_publish: false`):**
+2. **Pre-Flight Dry-Run Validation (Zero Drafts Created):**
+   - Run `dealportrait blueprints dry-run <blueprint_id> --file batch-payload.json --json` (add `--strict` to fail on warnings too) before creating any drafts. Fix every `missing_company_name`, `unresolved_slot`, `empty_wrapper` (`()`), `svg_slot_overflow`, or `slot_overflow` flagged across all rows (supports up to 250 rows in one pass).
+3. **Render Drafts (`auto_publish: false`):**
    - CLI: `dealportrait blueprints render <blueprint_id> --file batch-payload.json --batch-name "<Cohort Name>" --json`
    - MCP: `batch_render_blueprint(action="render", blueprint_id=..., batch_name=..., auto_publish=false, items=[...])`
-3. **Inspect Warnings & Present Contact Sheet (Human Gate #3):**
+4. **Inspect Warnings & Present Contact Sheet (Human Gate #3):**
    - Fetch batch summary (`dealportrait batches get <batch_id> --json` or `batch_render_blueprint(action="get", batch_id=...)`).
    - Flag any `slot_overflow`, `unresolved_slot`, `missing_logo`, or contrast-adjustment warnings explicitly.
    - Give the user:
