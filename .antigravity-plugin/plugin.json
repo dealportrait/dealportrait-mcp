@@ -1,0 +1,31 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "dealportrait",
+  "displayName": "DealPortrait",
+  "version": "1.5.2",
+  "description": "Create co-branded B2B sales proposals, interactive Digital Sales Rooms, ROI calculators, F5 slides, and ABM proposal batches via DealPortrait MCP.",
+  "logo": "assets/dealportrait-icon.svg",
+  "suggestedPrompts": [
+    "Research acme.com, load my Seller Playbook, and draft a co-branded B2B proposal room with an ROI calculator",
+    "Turn these discovery call notes into a phased agency retainer proposal with buying-committee tabs and F5 slides",
+    "Build a reusable Master Blueprint from my Seller Playbook and prepare a 1:1 ABM batch for my target accounts"
+  ],
+  "author": {
+    "name": "AreYouMan s.r.o.",
+    "url": "https://dealportrait.com",
+    "email": "hello@dealportrait.com"
+  },
+  "homepage": "https://dealportrait.com/docs/mcp-server/",
+  "repository": "https://github.com/dealportrait/dealportrait-mcp",
+  "license": "MIT",
+  "keywords": [
+    "b2b-sales",
+    "sales-proposals",
+    "digital-sales-room",
+    "buyer-room",
+    "roi-calculator",
+    "abm",
+    "mcp",
+    "proposal-generator"
+  ]
+}
