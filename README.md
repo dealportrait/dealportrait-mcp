@@ -24,7 +24,7 @@ See live output built with DealPortrait: test the scrolling web view, press **F5
 | Component | Path | Purpose |
 | :--- | :--- | :--- |
 | **MCP Config** | [`.mcp.json`](./.mcp.json) | Connects Cursor, Claude Code, and compatible clients to `https://mcp.dealportrait.com/mcp` via Streamable HTTP + OAuth 2.1 PKCE. |
-| **Plugin Manifests** | [`plugin.json`](./plugin.json) · [`.cursor-plugin/plugin.json`](./.cursor-plugin/plugin.json) · [`.claude-plugin/marketplace.json`](./.claude-plugin/marketplace.json) | Portable Open Plugins (`agent-plugins.org`), Cursor Directory, and Claude Code Marketplace manifests. |
+| **Plugin Manifests** | [`plugin.json`](./plugin.json) · [`gemini-extension.json`](./gemini-extension.json) · [`.cursor-plugin/plugin.json`](./.cursor-plugin/plugin.json) · [`.claude-plugin/marketplace.json`](./.claude-plugin/marketplace.json) | Portable Open Plugins (`agent-plugins.org`), Gemini CLI Extension, Cursor Directory, and Claude Code Marketplace manifests. |
 | **Agent Skills (`7` skills)** | [`skills/`](./skills) · [dealportrait/skills](https://github.com/dealportrait/skills) | Full DealPortrait MCP architect (`dealportrait`) plus 6 vertical standalone + CLI/MCP skills (`b2b-sales-proposal`, `agency-retainer-pitch`, `audit-to-offer`, `saas-roi-business-case`, `proposal-autopilot`, `abm-proposal-campaign`). Install standalone via `npx skills add dealportrait/skills -g`. |
 | **Authoring Rule** | [`rules/dealportrait.mdc`](./rules/dealportrait.mdc) | Guardrails preventing ungrounded pricing, source-prospect leaks, and premature publishing. |
 | **Slash Commands** | [`commands/`](./commands) | `/create-proposal`, `/clone-master-offer`, and `/check-deal-signals`. |
@@ -56,6 +56,20 @@ Install this plugin from Cursor Directory or paste the hosted Streamable HTTP se
 ```
 
 On first use, your client opens `https://app.dealportrait.com/oauth/authorize` via RFC 9728 / RFC 8414 discovery + PKCE (`S256`) so you can authorize all workspaces or pin a single workspace without copying API keys.
+
+### Gemini CLI Extension (Skills + OAuth 2.1 MCP)
+
+Install all 7 DealPortrait skills and connect the hosted OAuth 2.1 MCP server in one command:
+
+```bash
+gemini extensions install https://github.com/dealportrait/dealportrait-mcp
+```
+
+Then authenticate in Gemini CLI with:
+
+```text
+/mcp auth dealportrait
+```
 
 ### ChatGPT
 

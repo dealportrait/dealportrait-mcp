@@ -1,0 +1,30 @@
+{
+  "name": "dealportrait",
+  "version": "1.5.2",
+  "description": "Create co-branded B2B sales proposals, interactive ROI calculators, click-to-accept digital sales rooms, and zero-AI ABM batches via DealPortrait MCP.",
+  "contextFileName": "SKILL.md",
+  "skills": [
+    "skills/dealportrait",
+    "skills/b2b-sales-proposal",
+    "skills/agency-retainer-pitch",
+    "skills/audit-to-offer",
+    "skills/saas-roi-business-case",
+    "skills/proposal-autopilot",
+    "skills/abm-proposal-campaign"
+  ],
+  "mcpServers": {
+    "dealportrait": {
+      "httpUrl": "https://mcp.dealportrait.com/mcp",
+      "oauth": {
+        "enabled": true,
+        "scopes": [
+          "mcp:tools",
+          "read",
+          "write",
+          "publish",
+          "offline_access"
+        ]
+      }
+    }
+  }
+}
