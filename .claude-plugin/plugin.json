@@ -1,0 +1,26 @@
+{
+  "name": "dealportrait",
+  "version": "1.5.2",
+  "description": "Outsell teams 10x your size with agent-built B2B sales proposals and interactive Digital Sales Rooms. Research prospects, extract Brand Kits, build or 70/30-clone co-branded Buyer Rooms with ROI calculators and F5 slides, run visual QA, and track ?u= forwards via DealPortrait MCP.",
+  "author": {
+    "name": "DealPortrait (AreYouMan s.r.o.)",
+    "email": "hello@dealportrait.com",
+    "url": "https://dealportrait.com"
+  },
+  "homepage": "https://dealportrait.com/docs/mcp-server/",
+  "repository": "https://github.com/dealportrait/dealportrait-mcp",
+  "license": "MIT",
+  "keywords": [
+    "sales",
+    "b2b-proposals",
+    "digital-sales-room",
+    "abm",
+    "roi-calculator",
+    "mcp",
+    "agent-skills"
+  ],
+  "mcpServers": "./.mcp.json",
+  "skills": "./skills/",
+  "commands": "./commands/",
+  "agents": "./agents/"
+}
