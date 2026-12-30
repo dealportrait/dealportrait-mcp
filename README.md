@@ -1,13 +1,58 @@
 # DealPortrait MCP & Open Plugin
 
 [![Official MCP Registry](https://img.shields.io/badge/MCP%20Registry-com.dealportrait%2Fmcp%20v1.5.2-E8381B?style=flat-square)](https://registry.modelcontextprotocol.io/v0.1/servers?search=com.dealportrait/mcp)
-[![Glama MCP Connector](https://img.shields.io/badge/Glama%20TDQS-Grade%20A-111110?style=flat-square)](https://glama.ai/mcp/connectors/com.dealportrait/mcp)
+[![Glama MCP Connector](https://img.shields.io/badge/Glama-Verified%20MCP%20Connector-111110?style=flat-square)](https://glama.ai/mcp/connectors/com.dealportrait/mcp)
 [![Transport](https://img.shields.io/badge/Transport-Streamable%20HTTP%20%2B%20OAuth%202.1-2563EB?style=flat-square)](https://dealportrait.com/docs/mcp-server/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-16A34A?style=flat-square)](./LICENSE)
 
 Connect **Cursor**, **Claude**, **ChatGPT**, **Grok**, **Antigravity**, and any Open Plugins or Model Context Protocol (MCP) client to **DealPortrait**: the interactive B2B sales proposal layer for AI agents (and Digital Sales Room platform). Extract prospect Brand Kits, build or 70/30-clone co-branded proposals with live ROI calculators, keep full Visual Studio control, run desktop/mobile visual QA, and track ?u= forwards directly from your AI workspace.
 
-> **Start free (no card required):** [Create a free DealPortrait account](https://app.dealportrait.com/register) (includes 2 live published Buyer Rooms, Visual Studio, and OAuth 2.1 MCP access).
+> **Start free (no card required):** [Create a free DealPortrait account](https://app.dealportrait.com/register) (includes 2 live published Deal Rooms, Visual Studio, and OAuth 2.1 MCP access).
+
+## Copy-Paste Prompts & Tool Workflows
+
+Once connected, paste any of these into **Claude**, **ChatGPT**, **Cursor**, **Codex**, or **Antigravity**:
+
+### 1. Save Your Offer Once, Then Draft a 1:1 Pre-Call Brief
+```text
+Use my DealPortrait MCP tools:
+1. Call get_session and save_seller_playbook with my agency offer from ./offer-2026.md.
+2. Call upsert_prospect for "TaktFleet" (https://taktfleet.io) to extract their Brand Kit.
+3. Call create_deck (auto_publish: false) with template_id="diagnostic_audit_brief" to draft a
+   1-page pre-call breakdown (no pricing yet) anchored on their Berlin fleet expansion.
+4. Run lint_deck and preview_deck_screenshot (viewports: ["desktop", "mobile"]), then return
+   the Visual Studio link so I can polish and publish.
+```
+
+### 2. Upgrade Discovery Notes Into a Closing Proposal With ROI & Scope Sign-Off
+```text
+Use my DealPortrait MCP tools to update our TaktFleet deal room (project_id: 412):
+- Add Good/Better/Best retainer options with click-to-accept ScopeBuilder and a conservative
+  CFO ROI calculator grounded in our Seller Playbook rate card.
+- Add Delivery, CFO, and IT Security buying-committee tabs.
+- Run lint_deck and preview_deck_screenshot (slides: [1, 3, 5]) before calling publish_deck.
+```
+
+### 3. Monitor Internal Forwards & Draft a Warm Follow-Up
+```text
+Call get_deck_signals for project_id 412. Show me section dwell times, any likely ?u=
+internal forwards (no raw visitor IPs), and open buyer Q&A, then draft a concise 3-line
+follow-up email for my approval.
+```
+
+Example MCP tool output from `get_deck_signals` (privacy-redacted by design):
+```json
+{
+  "project_id": 412,
+  "telemetry": {
+    "unique_visitors": 3,
+    "likely_forwards": 2,
+    "top_section": "CFO / Commercials (3m 48s)"
+  },
+  "questions_and_notes": [],
+  "acceptances": []
+}
+```
 
 ## Live Interactive Sample Rooms (No Signup Required)
 
@@ -112,7 +157,7 @@ Issue a workspace-scoped key (`csmcp_live_...`) or personal multi-workspace key 
 - **Official CLI (`npm install -g dealportrait`):** https://github.com/dealportrait/cli
 - **Open Agent Skills (`skills.sh`):** https://github.com/dealportrait/skills
 - **Official MCP Registry (`com.dealportrait/mcp` · v1.5.2):** https://registry.modelcontextprotocol.io/v0.1/servers?search=com.dealportrait/mcp
-- **Glama MCP Connector (TDQS Grade A):** https://glama.ai/mcp/connectors/com.dealportrait/mcp
+- **Glama MCP Connector (Verified):** https://glama.ai/mcp/connectors/com.dealportrait/mcp
 - **MCP Server Card (SEP-1649):** https://mcp.dealportrait.com/.well-known/mcp/server-card.json
 - **MCP Discovery Manifest:** https://mcp.dealportrait.com/.well-known/mcp.json
 - **LLM Knowledge Index:** https://dealportrait.com/llms.txt · https://dealportrait.com/llms-full.txt
