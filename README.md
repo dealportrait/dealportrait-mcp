@@ -4,6 +4,8 @@
 [![Glama MCP Connector](https://img.shields.io/badge/Glama%20TDQS-Grade%20A-111110?style=flat-square)](https://glama.ai/mcp/connectors/com.dealportrait/mcp)
 [![Transport](https://img.shields.io/badge/Transport-Streamable%20HTTP%20%2B%20OAuth%202.1-2563EB?style=flat-square)](https://dealportrait.com/docs/mcp-server/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-16A34A?style=flat-square)](./LICENSE)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-dealportrait-dealportrait-mcp-402811ee/badge.svg)](https://www.tensorblock.co/mcp/servers/github-dealportrait-dealportrait-mcp-402811ee)
+
 
 Connect **Cursor**, **Claude**, **ChatGPT**, **Grok**, **Antigravity**, and any Open Plugins or Model Context Protocol (MCP) client to **DealPortrait**: the interactive B2B sales proposal layer for AI agents (and Digital Sales Room platform). Extract prospect Brand Kits, build or 70/30-clone co-branded proposals with live ROI calculators, keep full Visual Studio control, run desktop/mobile visual QA, and track ?u= forwards directly from your AI workspace.
 
